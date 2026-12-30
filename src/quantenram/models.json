@@ -1,0 +1,6 @@
+{
+  "deepseek-v4.1-flash": {"name": "DeepSeek V4.1 Flash 1214", "moe_layers": 40, "n_experts": 384, "top_k": 6, "expert_params": 35389440, "other_gb": 8.2, "source": "config.json of deepseek-ai/DeepSeek-V4.1-Flash-1214; resident part (7.6 GiB) from arXiv 2610.36564"},
+  "qwen3-30b-a3b": {"name": "Qwen3 30B A3B", "moe_layers": 48, "n_experts": 128, "top_k": 8, "expert_params": 4718592, "other_gb": 1.0, "source": "config.json; other parts at 8 bits"},
+  "ling-mini-2.0": {"name": "Ling-mini 2.0", "moe_layers": 19, "n_experts": 256, "top_k": 8, "expert_params": 3145728, "other_gb": 1.0, "source": "config.json; other parts at 8 bits"},
+  "olmoe": {"name": "OLMoE 1B 7B", "moe_layers": 16, "n_experts": 64, "top_k": 8, "expert_params": 6291456, "other_gb": 0.5, "source": "config.json; other parts at 8 bits"}
+}

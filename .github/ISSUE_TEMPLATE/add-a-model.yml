@@ -1,0 +1,21 @@
+name: Add a model
+description: You ran `quantenram trace` on a model that is not in the list yet
+labels: [new trace]
+body:
+  - type: input
+    id: model
+    attributes: { label: Model, placeholder: "org/name on Hugging Face" }
+    validations: { required: true }
+  - type: textarea
+    id: meta
+    attributes: { label: What the command printed, description: "The block with accuracy and nll", render: json }
+    validations: { required: true }
+  - type: input
+    id: machine
+    attributes: { label: Your computer, placeholder: "e.g. 16 GB RAM, 8 cores, no GPU, 25 minutes" }
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Check
+      options:
+        - label: The accuracy looks like a working model (well above 30 %), so the engine reads this family correctly

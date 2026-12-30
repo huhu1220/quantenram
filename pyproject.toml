@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantenram"
+version = "0.1.0"
+description = "How fast can a Mixture-of-Experts model that does not fit into your RAM possibly run? Measured, not guessed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "huhu1220" }]
+keywords = ["llm", "mixture-of-experts", "moe", "offloading", "ssd", "cache", "local-llm", "belady"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+trace = ["torch>=2.2", "transformers>=4.45", "safetensors>=0.4", "huggingface_hub>=0.24", "pyarrow>=14"]
+run = ["tokenizers>=0.20", "jinja2>=3"]
+dev = ["pytest>=7", "matplotlib>=3.7"]
+
+[project.scripts]
+quantenram = "quantenram.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/huhu1220/quantenram"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+quantenram = ["*.json", "*.c"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
