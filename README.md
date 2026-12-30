@@ -104,6 +104,11 @@ Answers in a chat: 60 short questions with checkable answers ([tools/quiz.py](to
 [CECAR](https://arxiv.org/abs/2611.20119) showed that it beats Belady's limit, [PSR](https://arxiv.org/abs/2610.34721) is a close relative.
 We found it again by asking how animals search for food, and measured it on computers without a GPU.
 
+**Running such models from the SSD is not new either.** [Edge0](https://arxiv.org/abs/2609.18063) (September 2026) reports a 35B
+model on a Mac with 2.9 GiB of memory and 20 tokens per second. It goes further than this project: a small trained head per layer guesses
+the experts of the next token, and the guess is used as the choice, so reading can start early. The price is that every model has to be trained
+for it. Foraging needs no training.
+
 ## What a gigabyte is best spent on
 
 Same RAM for every row, <!-- pricelist-model -->Ling-mini-2.0, 1.34 GB for experts<!-- /pricelist-model -->. Coarser experts take less space, so more of them fit.

@@ -1,4 +1,6 @@
 """The layer-by-layer engine must give the same answers as the reference code in transformers."""
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -6,6 +8,7 @@ torch = pytest.importorskip("torch")
 tf = pytest.importorskip("transformers")
 
 from quantenram.engine import load  # noqa: E402
+from quantenram.forage import Forager  # noqa: E402
 
 SMALL = dict(vocab_size=101, hidden_size=48, num_hidden_layers=3, num_attention_heads=4, num_key_value_heads=2,
              max_position_embeddings=64, tie_word_embeddings=False)
@@ -96,3 +99,31 @@ def test_policy_with_bits_and_fewer_experts(tmp_path):
     np.testing.assert_allclose(same.nll, exact.nll, rtol=1e-6)
     assert np.abs(rough.nll - exact.nll).max() > 1e-6 and np.abs(few.nll - exact.nll).max() > 1e-6
     assert (few.weights[..., 2:] == 0).all() and (few.weights[..., :2] > 0).all()
+
+
+def test_empty_places(tmp_path):
+    """Leaving a place empty is the same as using fewer experts."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("appetite", Path(__file__).resolve().parents[1] / "lab" / "appetite.py")
+    lab = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lab)
+    config, model, args = MODELS["olmoe"]
+    torch.manual_seed(0)
+    model(config(**args)).save_pretrained(tmp_path)
+    ids = np.random.default_rng(0).integers(1, 90, (2, 33))
+
+    class OnlyBest:
+        def choose(self, layer, points, top_k, groups=1, top_groups=1):
+            idx = np.argsort(-points, 1)[:, :top_k].copy()
+            idx[:, 1:] = -1
+            return idx
+
+    e = load(str(tmp_path))
+    one, two, skip, plain = e.run(ids, [OnlyBest(), Forager(0, 16, use=1), lab.Skip(0, 6), None], progress=None)
+    assert np.allclose(one.nll, two.nll, atol=1e-5)
+    assert np.allclose(skip.nll, plain.nll, atol=1e-5), "with price 0 nothing is left out"
+    a, b = Forager(0.3, 6), lab.Carpool(0.3, 6, 1)
+    x, y = e.run(ids, [a, b], progress=None)
+    assert np.allclose(x.nll, y.nll, atol=1e-6) and a.miss_rate == b.miss_rate, "alone in the car is plain foraging"
+    assert lab.block_reads(plain.experts[0, 0], 16, 6, 1) >= lab.block_reads(plain.experts[0, 0], 16, 6, 4)

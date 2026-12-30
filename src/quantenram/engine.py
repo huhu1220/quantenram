@@ -306,11 +306,14 @@ class Engine:
         rule = (s.top_k, s.groups, s.top_groups)
         idx = pick_experts(points, *rule) if policy is None else policy.choose(layer, points, *rule)
         idx = torch.from_numpy(np.ascontiguousarray(idx).astype(np.int64))
-        w = score.gather(1, idx)
+        there = idx >= 0  # a policy may leave places empty (-1), the others then share the weight
+        w = score.gather(1, idx.clamp_min(0))
         if s.score == "softmax_topk":
-            w = torch.softmax(w, -1)
+            w = torch.softmax(w.masked_fill(~there, -torch.inf), -1)
         elif s.normalize:
-            w = w / w.sum(-1, keepdim=True)
+            w = w * there / (w * there).sum(-1, keepdim=True)
+        else:
+            w = w * there
         order = w.argsort(-1, descending=True)
         return idx.gather(1, order), w.gather(1, order) * s.scale
 
@@ -321,7 +324,7 @@ class Engine:
 
         A policy is ``None`` (the unchanged model) or an object with
         ``choose(layer, points, top_k, groups, top_groups) -> (tokens, k)`` and optionally ``bits``,
-        the precision of the experts.
+        the precision of the experts. A chosen expert of -1 means: leave this place empty.
         """
         ids = torch.as_tensor(np.asarray(ids), dtype=torch.long)
         s, w = self.spec, self.w
