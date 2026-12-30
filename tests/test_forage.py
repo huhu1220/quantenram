@@ -43,3 +43,12 @@ def test_group_rule_is_respected():
     p = scores(3)
     chosen = Forager(0.2, slots=12).choose(0, p, 4, groups=8, top_groups=2)
     assert all(len(set(row // 4)) <= 2 for row in chosen), "only two of eight groups may be used"
+
+
+def test_price_per_layer():
+    points = np.random.default_rng(3).random((200, 30))
+    one, two = Forager(0.5, 8), Forager({4: 0.5}, 8)
+    for layer in (3, 4):
+        one.choose(layer, points, 3)
+        two.choose(layer, points, 3)
+    assert two.misses[4] == one.misses[4] < two.misses[3]

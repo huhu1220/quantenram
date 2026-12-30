@@ -20,25 +20,27 @@ from .cache import pick_experts
 class Forager:
     """Routing policy for :class:`quantenram.engine.Engine`.
 
-    price  what one read costs, in units of the router score (relative to the token's best score)
+    price  what one read costs, in units of the lead that the best expert has over the first one that is
+           not chosen. One number, or one number per layer: {layer: price}
     slots  how many experts per layer fit into RAM (least recently used ones leave first)
     bits   optional: round the experts to this many bits
     use    optional: use only this many experts per token instead of the model's top k
     """
 
-    def __init__(self, price: float, slots: int, bits: float | None = None, use: int | None = None):
-        self.price, self.slots, self.bits, self.use = float(price), int(slots), bits, use
+    def __init__(self, price: float | dict[int, float], slots: int, bits: float | None = None, use: int | None = None):
+        self.price = {int(k): float(v) for k, v in price.items()} if isinstance(price, dict) else float(price)
+        self.slots, self.bits, self.use = int(slots), bits, use
         self.misses: dict[int, float] = {}
         self.same: dict[int, float] = {}
 
     def __repr__(self) -> str:
-        return f"Forager(price={self.price:g}, slots={self.slots})"
+        return f"Forager(price={self.price}, slots={self.slots})"
 
     def choose(self, layer: int, points: np.ndarray, top_k: int, groups: int = 1, top_groups: int = 1) -> np.ndarray:
         top_k = self.use or top_k
         tokens, n = points.shape
         lead = points.max(1) - np.partition(points, n - top_k - 1, 1)[:, n - top_k - 1]  # best minus first rejected
-        walk = self.price * lead
+        walk = (self.price.get(layer, 0.0) if isinstance(self.price, dict) else self.price) * lead
         chosen = np.empty((tokens, top_k), np.int64)
         used = np.full(n, -1)
         inside = np.zeros(n, bool)
