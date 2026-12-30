@@ -14,7 +14,7 @@ The name is a leftover from the first idea. Nothing in here is a quantum compute
 
 <!-- summary -->
 1. **It runs.** Ling-mini 2.0 (16 billion parameters, 33 GB as published) answers with 1.3 GiB of RAM for the whole program, on two cores of a cloud server (Intel Xeon, 2.1 GHz) without a GPU: 7.4 tokens per second with normal routing, 9.1 with foraging. llama.cpp reaches 5.2 in the same RAM.
-2. **Most models follow one curve.** Measure the RAM on a scale from "only what one token uses" to "everything fits", on which every doubling is one equal step. 6 of 7 models with 32 to 256 experts per layer then lie close together: halfway, the usual cache finds 64 to 81 % of the needed experts in RAM. The exception is Qwen1.5-MoE-A2.7B with 43 %, which uses its experts far more evenly.
+2. **Most models follow one curve.** Measure the RAM on a scale from "only what one token uses" to "everything fits", on which every doubling is one equal step. 7 of 8 models with 32 to 256 experts per layer then lie close together: halfway, the usual cache finds 64 to 81 % of the needed experts in RAM. The exception is Qwen1.5-MoE-A2.7B with 43 %, which uses its experts far more evenly.
 3. **Predicting has a ceiling.** Halfway, a perfect crystal ball finds 81 to 91 %. In all models it saves 43 to 52 % of the reads, not more.
 4. **Foraging gets around it.** If the model may take an expert that is almost as good and already in RAM, it reads as little as with the crystal ball. Ling-mini-2.0: 17 % instead of 31 % of its experts, while next-token accuracy changes by -0.3 ± 0.2 points. The largest loss of all models was -2.8 ± 0.2 points (granite-3.1-1b-a400m-base). Not our idea, see below.
 <!-- /summary -->
@@ -32,9 +32,9 @@ DeepSeek V4.1 Flash 1214: 18.8 GB left for experts, 24 of 384 per layer at 4.5 b
 without any expert in RAM: 4.78 GB to read per token
 
   usual rule (LRU)
-     42% of the experts missing, 2.03 GB per token, at most 2.5 tokens/s (1.5 to 3.4, depending on the model)
+     42% of the experts missing, 2.02 GB per token, at most 2.5 tokens/s (1.5 to 3.4, depending on the model)
   crystal ball: nothing that keeps the routing can be faster
-     25% of the experts missing, 1.20 GB per token, at most 4.2 tokens/s (2.4 to 6.0, depending on the model)
+     25% of the experts missing, 1.19 GB per token, at most 4.2 tokens/s (2.4 to 6.0, depending on the model)
 ```
 <!-- /ceiling -->
 
@@ -53,6 +53,7 @@ to "all experts fit" (1), counted in doublings. With 256 experts of which 8 are 
 | [granite-3.1-3b-a800m-base](https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-base) | 40 | 8 | 60.8 % | 18 experts in RAM | 70 % | 85 % |
 | [OLMoE-1B-7B-0924](https://huggingface.co/allenai/OLMoE-1B-7B-0924) | 64 | 8 | 56.0 % | 23 experts in RAM | 64 % | 81 % |
 | [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) | 160 | 16 | 53.7 % | 51 experts in RAM | 78 % | 89 % |
+| [Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B) | 64 | 6 | 58.4 % | 20 experts in RAM | 70 % | 85 % |
 | [Qwen1.5-MoE-A2.7B](https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B) | 60 | 4 | 58.1 % | 15 experts in RAM | 43 % | 67 % |
 | [Qwen3-30B-A3B](https://huggingface.co/Qwen/Qwen3-30B-A3B) | 128 | 8 | 58.6 % | 32 experts in RAM | 81 % | 91 % |
 | [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0) | 256 | 8 | 56.0 % | 45 experts in RAM | 72 % | 85 % |
@@ -61,7 +62,7 @@ to "all experts fit" (1), counted in doublings. With 256 experts of which 8 are 
 The figure on top shows the whole curves.
 
 <!-- why -->
-Hit rates that grow with the logarithm of the cache are known from web caches, where they come from Zipf's law (Breslau et al., *Web Caching and Zipf-like Distributions*, 1999). Popularity explains only a part here: with the most popular experts in RAM for good, 34 to 72 % are found halfway. The rest comes from the usual cache following the topic of the text.
+Hit rates that grow with the logarithm of the cache are known from web caches, where they come from Zipf's law (Breslau et al., *Web Caching and Zipf-like Distributions*, 1999). Popularity explains only a part here: with the most popular experts in RAM for good, 34 to 72 % are found halfway. The rest comes from reuse: what was needed a moment ago is often needed again.
 <!-- /why -->
 
 We have not seen this scale used for experts before, but did not search for it systematically. If you know who did it first, please open an issue.
@@ -87,6 +88,7 @@ The price is measured in units of the lead that the best expert has over the fir
 | granite-3.1-3b-a800m-base | 16 of 40 | 35 % | 18 % | **20 %** (price 0.4) | -0.63 ± 0.19 points | +0.011 ± 0.003 |
 | OLMoE-1B-7B-0924 | 24 of 64 | 34 % | 17 % | **15 %** (price 0.4) | -0.69 ± 0.20 points | +0.049 ± 0.009 |
 | MiniCPM5-15B-A2.5B | 48 of 160 | 23 % | 12 % | **10 %** (price 0.2) | -0.21 ± 0.11 points | +0.006 ± 0.004 |
+| Moonlight-16B-A3B | 20 of 64 | 29 % | 15 % | **15 %** (price 0.2) | -0.37 ± 0.15 points | +0.016 ± 0.006 |
 | Qwen1.5-MoE-A2.7B | 16 of 60 | 56 % | 32 % | **30 %** (price 0.4) | -0.20 ± 0.25 points | +0.015 ± 0.003 |
 | Qwen3-30B-A3B | 32 of 128 | 19 % | 9 % | **10 %** (price 0.2) | +0.05 ± 0.21 points | +0.003 ± 0.004 |
 | Ling-mini-2.0 | 40 of 256 | 31 % | 17 % | **17 %** (price 0.2) | -0.14 ± 0.30 points | +0.037 ± 0.010 |
@@ -164,15 +166,15 @@ quantenram trace org/model -o traces/model.npz
 
 Only one layer is in memory at a time, so 16 GB of RAM are enough for models several times that size. Supported families:
 OLMoE, Qwen2-MoE, Qwen3-MoE, Granite-MoE, MiniCPM5-MoE, Ling (bailing_moe), DeepSeek-V3. Each one is tested against the reference code in
-`transformers`, except Ling, which shares its code paths with the others. See [CONTRIBUTING.md](CONTRIBUTING.md).
+`transformers`, except Ling, which shares its code paths with the others. On real checkpoints all seven guess 54 to 61 % of the next tokens right. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits, plainly
 
 - The traces are English Wikipedia. Code, chat or other languages may use the experts differently.
 - Next-token accuracy is a coarse ruler. Whether foraging hurts long reasoning is not measured here.
-- Every layer gets the same number of slots. A smarter split could help a little.
+- Every layer gets the same number of slots. A smarter split brought almost nothing on Ling-mini, see [lab](lab/README.md).
 - The speed limit for DeepSeek V4.1 Flash is **calculated** from the curves of other models, not measured. The two published
-  measurements we know ([DeepInfer-Mac](https://arxiv.org/abs/2610.36564), circles in the figure) are close to the curve.
+  measurements we know ([DeepInfer-Mac](https://arxiv.org/abs/2610.36564), circles in the figure) lie at the lower edge of the group.
 - The runner is a demonstrator: Linux, x86 with AVX2, one user, one text at a time, greedy answers.
 
 ## What comes next

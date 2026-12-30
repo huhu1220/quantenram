@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INK, HOT, GREY = "#24101c", "#d8232a", "#6b6b6b"
 MARKS = ["o", "s", "^", "D", "v", "P", "X"]
 NAMES = {"granite-3.1-1b-a400m-base": "Granite 1B", "granite-3.1-3b-a800m-base": "Granite 3B", "OLMoE-1B-7B-0924": "OLMoE 7B", "MiniCPM5-15B-A2.5B": "MiniCPM5 15B",
-         "Qwen1.5-MoE-A2.7B": "Qwen1.5-MoE", "Ling-mini-2.0": "Ling-mini 16B", "Qwen3-30B-A3B": "Qwen3 30B"}
+         "Qwen1.5-MoE-A2.7B": "Qwen1.5-MoE", "Ling-mini-2.0": "Ling-mini 16B", "Qwen3-30B-A3B": "Qwen3 30B",
+         "Moonlight-16B-A3B": "Moonlight 16B"}
 short = lambda m: NAMES.get(m.split("/")[-1], m.split("/")[-1])
 read = lambda p: json.loads((ROOT / "results" / p).read_text())
 

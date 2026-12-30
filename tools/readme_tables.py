@@ -38,7 +38,7 @@ text = put(text, "models", table(
 
 static = [found(c, "popular", 0.5) for c in curves]
 text = put(text, "why", f"Hit rates that grow with the logarithm of the cache are known from web caches, where they come from Zipf's law (Breslau et al., *Web Caching and Zipf-like Distributions*, 1999). "
-           f"Popularity explains only a part here: with the most popular experts in RAM for good, {min(static):.0f} to {max(static):.0f} % are found halfway. The rest comes from the usual cache following the topic of the text.")
+           f"Popularity explains only a part here: with the most popular experts in RAM for good, {min(static):.0f} to {max(static):.0f} % are found halfway. The rest comes from reuse: what was needed a moment ago is often needed again.")
 
 # one line per model: the price whose reads come closest to the crystal ball
 plain = [r for r in rows if not r["bits"] and r["use"] == r["top_k"]]
