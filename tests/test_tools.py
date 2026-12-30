@@ -57,6 +57,8 @@ def test_more_ram_is_never_slower():
         v = [speed.ceiling(FLASH, gb, 5, rule=rule)["tokens_per_s"] for gb in (2, 5, 10, 20, 40, 80, 400)]
         assert all(b >= a for a, b in zip(v, v[1:]))
         assert v[-1] == float("inf"), "when everything fits, the SSD is no limit"
+        c = speed.ceiling(FLASH, 20, 5, rule=rule)
+        assert c["range"][0] <= c["tokens_per_s"] <= c["range"][1]
 
 
 def test_shipped_curve():

@@ -14,7 +14,7 @@ REACH = (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 def _trace(a) -> None:
     from .trace import record
 
-    t = record(a.model, a.documents, a.tokens, cache_dir=a.cache, stream=a.stream)
+    t = record(a.model, a.documents, a.tokens, ids=np.load(a.ids) if a.ids else None, cache_dir=a.cache, stream=a.stream)
     out = Path(a.output or f"{t.name.lower()}.npz")
     t.save(out)
     print(json.dumps(t.meta, indent=1))
@@ -30,7 +30,7 @@ def measure(path, slots: list[int] | None = None) -> dict:
     t = Trace.load(path)
     slots = slots or sorted({round(slots_at(r, t.n_experts, t.top_k)) for r in REACH})
     return dict(model=t.meta["model"], n_experts=t.n_experts, top_k=t.top_k, moe_layers=t.meta["moe_layers"], accuracy=t.meta.get("accuracy"),
-                slots=slots, reach=[round(reach(s, t.n_experts, t.top_k), 4) for s in slots], **curve(t.experts, t.n_experts, slots, tuple(RULES)))
+                slots=slots, reach=[round(reach(s, t.n_experts, t.top_k), 4) for s in slots], **curve(t.experts, t.n_experts, slots, (*RULES, "popular")))
 
 
 def _curve(a) -> None:
@@ -39,7 +39,7 @@ def _curve(a) -> None:
         print(f"\n{r['model']}  ({r['n_experts']} experts per layer, {r['top_k']} used per token)")
         print("experts found in RAM, for growing RAM")
         print("  slots per layer   " + "".join(f"{s:>7}" for s in r["slots"]))
-        for rule, name in (("lru", "usual rule (LRU)"), ("habit", "by habit"), ("perfect", "crystal ball")):
+        for rule, name in (("popular", "most popular only"), ("lru", "usual rule (LRU)"), ("habit", "by habit"), ("perfect", "crystal ball")):
             print(f"  {name:<18}" + "".join(f"{100 * (1 - m):>6.0f}%" for m in r[rule]))
     if a.json:
         Path(a.json).write_text(json.dumps(rows, indent=1))
@@ -62,7 +62,8 @@ def _ceiling(a) -> None:
     print(f"without any expert in RAM: {m.reads_everything(a.bits):.2f} GB to read per token\n")
     for rule, text in (("lru", "usual rule (LRU)"), ("perfect", "crystal ball: nothing that keeps the routing can be faster")):
         c = ceiling(m, room, a.ssd, a.bits, rule)
-        print(f"  {text}\n     {100 * c['miss']:.0f}% of the experts missing, {c['gb_per_token']:.2f} GB per token, at most {c['tokens_per_s']:.1f} tokens/s")
+        between = "" if c["miss"] == 0 else f" ({c['range'][0]:.1f} to {c['range'][1]:.1f}, depending on the model)"
+        print(f"  {text}\n     {100 * c['miss']:.0f}% of the experts missing, {c['gb_per_token']:.2f} GB per token, at most {c['tokens_per_s']:.1f} tokens/s{between}")
 
 
 def compare(model: str, n_experts: int, top_k: int, runs) -> list[dict]:
@@ -170,6 +171,7 @@ def main(argv=None) -> None:
         q.add_argument("--cache", help="where downloads go")
         q.add_argument("--stream", action="store_true", help="delete each downloaded shard once it was used")
     t.add_argument("-o", "--output")
+    t.add_argument("--ids", help="token numbers from a .npy file (documents, tokens + 1), for tokenizers that need custom code")
     k.add_argument("-o", "--output", required=True, help="folder for the packed model")
     c = s.add_parser("curve", help="replay traces against caches of different size")
     c.set_defaults(run=_curve)

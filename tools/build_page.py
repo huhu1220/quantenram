@@ -2,11 +2,18 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
+from figure import short
+
 ROOT = Path(__file__).resolve().parents[1]
 read = lambda p: json.loads((ROOT / p).read_text())
 curves, forage = read("results/curves.json"), read("results/forage.json")
 curve = read("src/quantenram/curve.json")
-names = [c["model"].split("/")[-1] for c in curves]
+names = [short(c["model"]) for c in curves]
+
+half = [100 * (1 - float(np.interp(0.5, c["reach"] + [1], c["lru"] + [0]))) for c in curves]
+odd = [n for n, h in zip(names, half) if abs(h - np.median(half)) > 12]
 
 # the three bars: one model, one amount of RAM
 main = forage["headline"]
@@ -21,8 +28,8 @@ data = dict(
     published=read("results/published.json")["points"],
     forage=rows,
     text=dict(
-        curve_title=f"{len(names)} models, almost the same curve",
-        curve_note=f"Thin lines: {', '.join(names)}. Thick lines: the mean, which the calculator above uses. Circles: DeepSeek V4.1 Flash on a MacBook, "
+        curve_title=f"{len(names) - len(odd)} of {len(names)} models lie close together",
+        curve_note=f"Thin lines: {', '.join(names)}. Thick lines: the mean, which the calculator above uses.{' The low one is ' + ' and '.join(odd) + ', which uses its experts more evenly.' if odd else ''} Circles: DeepSeek V4.1 Flash on a MacBook, "
                    "measured by the authors of DeepInfer-Mac (arXiv 2610.36564), not by us.",
         measured=f"The curves come from {len(names)} models with {min(c['n_experts'] for c in curves)} to {max(c['n_experts'] for c in curves)} experts per layer, traced on Wikipedia articles. For other models and texts they are an estimate.",
         forage=f"{main['model'].split('/')[-1]}, with room for {main['slots']} of {main['n_experts']} experts per layer. The bars show how many of the needed experts must be read from the SSD.",

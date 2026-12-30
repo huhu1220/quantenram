@@ -93,11 +93,18 @@ def perfect(need: np.ndarray, slots: int) -> float:
 RULES = {"lru": lru, "habit": by_habit, "perfect": perfect}
 
 
+def popular(need: np.ndarray, slots: int) -> float:
+    """Keep the most used experts of this very text in RAM for good (loading them once is not counted)."""
+    uses = np.sort(need.sum(0))[::-1]
+    return float(1 - uses[:slots].sum() / max(1, uses.sum()))
+
+
 def curve(experts: np.ndarray, n_experts: int, slots: list[int], rules=("lru", "habit", "perfect")) -> dict[str, list[float]]:
     """Mean miss rate over all layers. ``experts``: (layers, documents, tokens, top_k); documents follow each other."""
     layers = experts.shape[0]
     needs = [one_hot(experts[i].reshape(-1, experts.shape[-1]), n_experts) for i in range(layers)]
-    return {r: [float(np.mean([RULES[r](n, c) for n in needs])) for c in slots] for r in rules}
+    known = dict(RULES, popular=popular)
+    return {r: [float(np.mean([known[r](n, c) for n in needs])) for c in slots] for r in rules}
 
 
 # ----------------------------------------------------------------- learned from a log

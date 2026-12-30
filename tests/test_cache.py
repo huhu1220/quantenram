@@ -69,3 +69,10 @@ def test_more_ram_never_hurts_lru_and_perfect():
     for rule in (cache.lru, cache.perfect):
         rates = [rule(need, s) for s in range(3, 30)]
         assert all(a >= b - 1e-12 for a, b in zip(rates, rates[1:]))
+
+
+def test_popular():
+    need = needs([[0, 1], [0, 2], [0, 1], [0, 3]], 4)
+    assert cache.popular(need, 1) == pytest.approx(4 / 8)
+    assert cache.popular(need, 2) == pytest.approx(2 / 8)
+    assert cache.popular(need, 4) == 0

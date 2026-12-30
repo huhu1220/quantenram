@@ -93,10 +93,10 @@ def describe(engine, source: str, ids: np.ndarray, result) -> dict:
                 accuracy=round(float(result.accuracy.mean()), 4), nll=round(float(result.nll.mean()), 4))
 
 
-def record(source: str, documents: int = 12, tokens: int = 768, engine=None, progress=print, **checkpoint_args) -> Trace:
+def record(source: str, documents: int = 12, tokens: int = 768, ids=None, engine=None, progress=print, **checkpoint_args) -> Trace:
     from .engine import load
 
     engine = engine or load(source, **checkpoint_args)
-    ids = tokenize(engine.w, articles(), documents, tokens)
+    ids = tokenize(engine.w, articles(), documents, tokens) if ids is None else ids
     r = engine.run(ids, progress=progress)[0]
     return Trace(r.experts, r.weights, describe(engine, source, ids, r))

@@ -1,0 +1,929 @@
+[
+ {
+  "price": 0.0,
+  "slots": 40,
+  "right": 59,
+  "questions": 60,
+  "miss": 0.3617922017432963,
+  "answers": [
+   {
+    "question": "What is the capital of Australia?",
+    "answer": "The capital of Australia is Canberra.",
+    "right": true
+   },
+   {
+    "question": "What is the capital of Canada?",
+    "answer": "The capital of Canada is Ottawa.",
+    "right": true
+   },
+   {
+    "question": "What is the chemical symbol for gold?",
+    "answer": "The chemical symbol for gold is Au.",
+    "right": true
+   },
+   {
+    "question": "Which planet is the largest in our solar system?",
+    "answer": "Jupiter is the largest planet in our solar system.",
+    "right": true
+   },
+   {
+    "question": "Who wrote the play Romeo and Juliet?",
+    "answer": "William Shakespeare wrote the play Romeo and Juliet.",
+    "right": true
+   },
+   {
+    "question": "In which year did the first humans land on the Moon?",
+    "answer": "The first humans landed on the Moon in 1969.",
+    "right": true
+   },
+   {
+    "question": "What is the longest river in South America?",
+    "answer": "The longest river in South America is the Amazon River.",
+    "right": true
+   },
+   {
+    "question": "Which gas do plants take in for photosynthesis?",
+    "answer": "Plants take in carbon dioxide for photosynthesis.",
+    "right": true
+   },
+   {
+    "question": "How many bones does an adult human have?",
+    "answer": "An adult human has 206 bones.",
+    "right": true
+   },
+   {
+    "question": "What is the currency of Japan?",
+    "answer": "The currency of Japan is the Japanese Yen.",
+    "right": true
+   },
+   {
+    "question": "Which element has the atomic number 1?",
+    "answer": "The element with atomic number 1 is Hydrogen.",
+    "right": true
+   },
+   {
+    "question": "Who painted the Mona Lisa?",
+    "answer": "The Mona Lisa was painted by Leonardo da Vinci.",
+    "right": true
+   },
+   {
+    "question": "What is the freezing point of water in degrees Fahrenheit?",
+    "answer": "The freezing point of water is 32 degrees Fahrenheit.",
+    "right": true
+   },
+   {
+    "question": "Which ocean lies between Europe and North America?",
+    "answer": "The Atlantic Ocean lies between Europe and North America.",
+    "right": true
+   },
+   {
+    "question": "What is the square root of 144?",
+    "answer": "The square root of 144 is 12.",
+    "right": true
+   },
+   {
+    "question": "Which animal is the largest on Earth?",
+    "answer": "The blue whale is the largest animal on Earth.",
+    "right": true
+   },
+   {
+    "question": "What language is spoken in Brazil?",
+    "answer": "The primary language spoken in Brazil is Portuguese.",
+    "right": true
+   },
+   {
+    "question": "In which country is the city of Marrakesh?",
+    "answer": "The city of Marrakesh is in Morocco.",
+    "right": true
+   },
+   {
+    "question": "Who developed the theory of general relativity?",
+    "answer": "Albert Einstein developed the theory of general relativity.",
+    "right": true
+   },
+   {
+    "question": "What do you call a baby kangaroo?",
+    "answer": "A baby kangaroo is called a joey.",
+    "right": true
+   },
+   {
+    "question": "What is 17 times 6?",
+    "answer": "17 times 6 is 102.",
+    "right": true
+   },
+   {
+    "question": "What is 144 divided by 9?",
+    "answer": "144 divided by 9 equals 16.",
+    "right": true
+   },
+   {
+    "question": "What is 389 plus 476?",
+    "answer": "389 plus 476 equals 865.",
+    "right": true
+   },
+   {
+    "question": "What is 1000 minus 377?",
+    "answer": "1000 - 377 = 623.",
+    "right": true
+   },
+   {
+    "question": "What is 15 percent of 80?",
+    "answer": "15% of 80 is 12.",
+    "right": true
+   },
+   {
+    "question": "What is 2 to the power of 9?",
+    "answer": "2 to the power of 9 is 512.",
+    "right": true
+   },
+   {
+    "question": "What is 7 factorial?",
+    "answer": "7 factorial is 5040.",
+    "right": true
+   },
+   {
+    "question": "What is 23 times 11?",
+    "answer": "23 times 11 is 253.",
+    "right": true
+   },
+   {
+    "question": "What is the sum of the numbers from 1 to 20?",
+    "answer": "The sum of the numbers from 1 to 20 is 210.",
+    "right": true
+   },
+   {
+    "question": "What is three quarters of 200?",
+    "answer": "Three quarters of 200 is 150.",
+    "right": true
+   },
+   {
+    "question": "How many minutes are there in 3.5 hours?",
+    "answer": "There are 210 minutes in 3.5 hours.",
+    "right": true
+   },
+   {
+    "question": "What is the next prime number after 31?",
+    "answer": "The next prime number after 31 is 37.",
+    "right": true
+   },
+   {
+    "question": "Tom has 5 boxes with 12 pencils each. He gives away 17 pencils. How many pencils are left?",
+    "answer": "Tom has 43 pencils left.",
+    "right": true
+   },
+   {
+    "question": "A train travels 180 km in 2 hours. How far does it travel in 5 hours at the same speed?",
+    "answer": "The train travels 450 km in 5 hours at the same speed.",
+    "right": true
+   },
+   {
+    "question": "A shirt costs 40 dollars and is reduced by 25 percent. What is the new price?",
+    "answer": "The new price is 30 dollars.",
+    "right": true
+   },
+   {
+    "question": "Anna is 4 years older than Ben. Together they are 28. How old is Ben?",
+    "answer": "Let Ben's age be $x$. Then Anna's age is $x+4$. The equation is $x+(x+4)=28\\Rightarrow 2x+4=28\\Rightarrow 2x=24\\Rightarrow x=12$.\n\nBen is 12 years old.",
+    "right": true
+   },
+   {
+    "question": "A rectangle is 8 cm long and 5 cm wide. What is its area?",
+    "answer": "The area of the rectangle is 40 square centimeters.",
+    "right": true
+   },
+   {
+    "question": "If today is Wednesday, which day will it be in 10 days?",
+    "answer": "It will be Saturday.",
+    "right": true
+   },
+   {
+    "question": "Lisa reads 15 pages a day. How many days does she need for a book with 240 pages?",
+    "answer": "Lisa needs 16 days to read a 240-page book at 15 pages per day.",
+    "right": true
+   },
+   {
+    "question": "A bottle holds 750 ml. How many full 200 ml glasses can you pour from it?",
+    "answer": "You can pour 3 full 200 ml glasses from a 750 ml bottle.",
+    "right": true
+   },
+   {
+    "question": "What comes next: 2, 6, 18, 54?",
+    "answer": "The next number is 162.",
+    "right": true
+   },
+   {
+    "question": "I have 3 apples, eat one and buy 6 more. How many do I have?",
+    "answer": "You have 6 apples.",
+    "right": false
+   },
+   {
+    "question": "Was ist die Hauptstadt von Italien?",
+    "answer": "Die Hauptstadt von Italien ist Rom.",
+    "right": true
+   },
+   {
+    "question": "Wie heißt der höchste Berg der Welt?",
+    "answer": "Der höchste Berg der Welt ist der Mount Everest.",
+    "right": true
+   },
+   {
+    "question": "Wie viele Tage hat ein Schaltjahr?",
+    "answer": "Ein Schaltjahr hat 366 Tage.",
+    "right": true
+   },
+   {
+    "question": "Was ist das Gegenteil von \"groß\"?",
+    "answer": "Kleingarten.",
+    "right": true
+   },
+   {
+    "question": "Übersetze ins Englische: Der Hund schläft.",
+    "answer": "The dog is sleeping.",
+    "right": true
+   },
+   {
+    "question": "Wie viele Beine hat eine Spinne?",
+    "answer": "Eine Spinne hat acht Beine.",
+    "right": true
+   },
+   {
+    "question": "Welche Farbe entsteht aus Blau und Gelb?",
+    "answer": "Blau und Gelb mischen sich zu Grün.",
+    "right": true
+   },
+   {
+    "question": "Was ist 12 mal 12?",
+    "answer": "12 mal 12 ergibt 144.",
+    "right": true
+   },
+   {
+    "question": "Spell the word \"cat\" backwards.",
+    "answer": "The word \"cat\" spelled backwards is \"tac.\"",
+    "right": true
+   },
+   {
+    "question": "What is the plural of \"mouse\" (the animal)?",
+    "answer": "The plural of \"mouse\" (the animal) is \"mice.\"",
+    "right": true
+   },
+   {
+    "question": "What is the past tense of \"to go\"?",
+    "answer": "The past tense of \"to go\" is \"went.\"",
+    "right": true
+   },
+   {
+    "question": "Which word does not belong: apple, banana, carrot, cherry?",
+    "answer": "Carrot does not belong because it is a vegetable, while the others are fruits.",
+    "right": true
+   },
+   {
+    "question": "In Python, what does len([4, 5, 6]) return?",
+    "answer": "The `len([4, 5, 6])` returns `3`.",
+    "right": true
+   },
+   {
+    "question": "In Python, what does 'ab' * 3 give?",
+    "answer": "'ab' * 3 gives 'ababab'.",
+    "right": true
+   },
+   {
+    "question": "Which HTML tag makes the largest heading?",
+    "answer": "The `<h1>` tag makes the largest heading.",
+    "right": true
+   },
+   {
+    "question": "What does CPU stand for?",
+    "answer": "CPU stands for Central Processing Unit.",
+    "right": true
+   },
+   {
+    "question": "Convert the binary number 1010 to decimal.",
+    "answer": "The binary number 1010 is equal to 10 in decimal.",
+    "right": true
+   },
+   {
+    "question": "How many bits are in one byte?",
+    "answer": "One byte consists of 8 bits.",
+    "right": true
+   }
+  ]
+ },
+ {
+  "price": 0.2,
+  "slots": 40,
+  "right": 59,
+  "questions": 60,
+  "miss": 0.2144849947217614,
+  "answers": [
+   {
+    "question": "What is the capital of Australia?",
+    "answer": "The capital of Australia is Canberra.",
+    "right": true
+   },
+   {
+    "question": "What is the capital of Canada?",
+    "answer": "The capital of Canada is Ottawa.",
+    "right": true
+   },
+   {
+    "question": "What is the chemical symbol for gold?",
+    "answer": "The chemical symbol for gold is Au.",
+    "right": true
+   },
+   {
+    "question": "Which planet is the largest in our solar system?",
+    "answer": "Jupiter is the largest planet in our solar system.",
+    "right": true
+   },
+   {
+    "question": "Who wrote the play Romeo and Juliet?",
+    "answer": "William Shakespeare wrote the play Romeo and Juliet.",
+    "right": true
+   },
+   {
+    "question": "In which year did the first humans land on the Moon?",
+    "answer": "The first humans landed on the Moon in 1969.",
+    "right": true
+   },
+   {
+    "question": "What is the longest river in South America?",
+    "answer": "The longest river in South America is the Amazon River.",
+    "right": true
+   },
+   {
+    "question": "Which gas do plants take in for photosynthesis?",
+    "answer": "Plants take in carbon dioxide for photosynthesis.",
+    "right": true
+   },
+   {
+    "question": "How many bones does an adult human have?",
+    "answer": "An adult human has 206 bones.",
+    "right": true
+   },
+   {
+    "question": "What is the currency of Japan?",
+    "answer": "The currency of Japan is the Japanese Yen.",
+    "right": true
+   },
+   {
+    "question": "Which element has the atomic number 1?",
+    "answer": "The element with atomic number 1 is hydrogen.",
+    "right": true
+   },
+   {
+    "question": "Who painted the Mona Lisa?",
+    "answer": "The Mona Lisa was painted by Leonardo da Vinci.",
+    "right": true
+   },
+   {
+    "question": "What is the freezing point of water in degrees Fahrenheit?",
+    "answer": "The freezing point of water is 32 degrees Fahrenheit.",
+    "right": true
+   },
+   {
+    "question": "Which ocean lies between Europe and North America?",
+    "answer": "The Atlantic Ocean lies between Europe and North America.",
+    "right": true
+   },
+   {
+    "question": "What is the square root of 144?",
+    "answer": "The square root of 144 is 12.",
+    "right": true
+   },
+   {
+    "question": "Which animal is the largest on Earth?",
+    "answer": "The blue whale is the largest animal on Earth.",
+    "right": true
+   },
+   {
+    "question": "What language is spoken in Brazil?",
+    "answer": "The primary language spoken in Brazil is Portuguese.",
+    "right": true
+   },
+   {
+    "question": "In which country is the city of Marrakesh?",
+    "answer": "The city of Marrakesh is in Morocco.",
+    "right": true
+   },
+   {
+    "question": "Who developed the theory of general relativity?",
+    "answer": "The theory of general relativity was developed by Albert Einstein.",
+    "right": true
+   },
+   {
+    "question": "What do you call a baby kangaroo?",
+    "answer": "A baby kangaroo is called a joey.",
+    "right": true
+   },
+   {
+    "question": "What is 17 times 6?",
+    "answer": "17 times 6 is 102.",
+    "right": true
+   },
+   {
+    "question": "What is 144 divided by 9?",
+    "answer": "144 divided by 9 equals 16.",
+    "right": true
+   },
+   {
+    "question": "What is 389 plus 476?",
+    "answer": "389 plus 476 equals 865.",
+    "right": true
+   },
+   {
+    "question": "What is 1000 minus 377?",
+    "answer": "1000 - 377 = 623.",
+    "right": true
+   },
+   {
+    "question": "What is 15 percent of 80?",
+    "answer": "15% of 80 is 12.",
+    "right": true
+   },
+   {
+    "question": "What is 2 to the power of 9?",
+    "answer": "2 to the power of 9 is 512.",
+    "right": true
+   },
+   {
+    "question": "What is 7 factorial?",
+    "answer": "7 factorial is 5040.",
+    "right": true
+   },
+   {
+    "question": "What is 23 times 11?",
+    "answer": "23 times 11 is 253.",
+    "right": true
+   },
+   {
+    "question": "What is the sum of the numbers from 1 to 20?",
+    "answer": "The sum of the numbers from 1 to 20 is 210.",
+    "right": true
+   },
+   {
+    "question": "What is three quarters of 200?",
+    "answer": "Three quarters of 200 is 150.",
+    "right": true
+   },
+   {
+    "question": "How many minutes are there in 3.5 hours?",
+    "answer": "There are 210 minutes in 3.5 hours.",
+    "right": true
+   },
+   {
+    "question": "What is the next prime number after 31?",
+    "answer": "The next prime number after 31 is 37.",
+    "right": true
+   },
+   {
+    "question": "Tom has 5 boxes with 12 pencils each. He gives away 17 pencils. How many pencils are left?",
+    "answer": "Tom has 43 pencils left.",
+    "right": true
+   },
+   {
+    "question": "A train travels 180 km in 2 hours. How far does it travel in 5 hours at the same speed?",
+    "answer": "The train travels 450 km in 5 hours at the same speed.",
+    "right": true
+   },
+   {
+    "question": "A shirt costs 40 dollars and is reduced by 25 percent. What is the new price?",
+    "answer": "The new price is $30.",
+    "right": true
+   },
+   {
+    "question": "Anna is 4 years older than Ben. Together they are 28. How old is Ben?",
+    "answer": "Ben is 12 years old.",
+    "right": true
+   },
+   {
+    "question": "A rectangle is 8 cm long and 5 cm wide. What is its area?",
+    "answer": "The area of the rectangle is 40 square centimeters.",
+    "right": true
+   },
+   {
+    "question": "If today is Wednesday, which day will it be in 10 days?",
+    "answer": "It will be Saturday.",
+    "right": true
+   },
+   {
+    "question": "Lisa reads 15 pages a day. How many days does she need for a book with 240 pages?",
+    "answer": "Lisa needs 16 days to read a 240-page book at 15 pages per day.",
+    "right": true
+   },
+   {
+    "question": "A bottle holds 750 ml. How many full 200 ml glasses can you pour from it?",
+    "answer": "You can pour 3 full 200 ml glasses from the bottle.",
+    "right": true
+   },
+   {
+    "question": "What comes next: 2, 6, 18, 54?",
+    "answer": "The next number is 162.",
+    "right": true
+   },
+   {
+    "question": "I have 3 apples, eat one and buy 6 more. How many do I have?",
+    "answer": "You have 5 apples.",
+    "right": false
+   },
+   {
+    "question": "Was ist die Hauptstadt von Italien?",
+    "answer": "Die Hauptstadt von Italien ist Rom.",
+    "right": true
+   },
+   {
+    "question": "Wie heißt der höchste Berg der Welt?",
+    "answer": "Der höchste Berg der Welt ist der Mount Everest.",
+    "right": true
+   },
+   {
+    "question": "Wie viele Tage hat ein Schaltjahr?",
+    "answer": "Ein Schaltjahr hat 366 Tage.",
+    "right": true
+   },
+   {
+    "question": "Was ist das Gegenteil von \"groß\"?",
+    "answer": "Kleingarten.",
+    "right": true
+   },
+   {
+    "question": "Übersetze ins Englische: Der Hund schläft.",
+    "answer": "The dog is sleeping.",
+    "right": true
+   },
+   {
+    "question": "Wie viele Beine hat eine Spinne?",
+    "answer": "Eine Spinne besitzt acht Beine.",
+    "right": true
+   },
+   {
+    "question": "Welche Farbe entsteht aus Blau und Gelb?",
+    "answer": "Grün.",
+    "right": true
+   },
+   {
+    "question": "Was ist 12 mal 12?",
+    "answer": "12 mal 12 ergibt 144.",
+    "right": true
+   },
+   {
+    "question": "Spell the word \"cat\" backwards.",
+    "answer": "Tac.",
+    "right": true
+   },
+   {
+    "question": "What is the plural of \"mouse\" (the animal)?",
+    "answer": "The plural of \"mouse\" (the animal) is \"mice.\"",
+    "right": true
+   },
+   {
+    "question": "What is the past tense of \"to go\"?",
+    "answer": "The past tense of \"to go\" is \"went.\"",
+    "right": true
+   },
+   {
+    "question": "Which word does not belong: apple, banana, carrot, cherry?",
+    "answer": "Carrot.",
+    "right": true
+   },
+   {
+    "question": "In Python, what does len([4, 5, 6]) return?",
+    "answer": "`len([4, 5, 6])` returns `3`.",
+    "right": true
+   },
+   {
+    "question": "In Python, what does 'ab' * 3 give?",
+    "answer": "'ab' * 3 gives 'ababab'.",
+    "right": true
+   },
+   {
+    "question": "Which HTML tag makes the largest heading?",
+    "answer": "The `<h1>` tag makes the largest heading.",
+    "right": true
+   },
+   {
+    "question": "What does CPU stand for?",
+    "answer": "CPU stands for Central Processing Unit.",
+    "right": true
+   },
+   {
+    "question": "Convert the binary number 1010 to decimal.",
+    "answer": "The binary number 1010 converts to decimal 10.",
+    "right": true
+   },
+   {
+    "question": "How many bits are in one byte?",
+    "answer": "One byte consists of 8 bits.",
+    "right": true
+   }
+  ]
+ },
+ {
+  "price": 0.4,
+  "slots": 40,
+  "right": 57,
+  "questions": 60,
+  "miss": 0.13300496920492721,
+  "answers": [
+   {
+    "question": "What is the capital of Australia?",
+    "answer": "The capital of Australia is Canberra.",
+    "right": true
+   },
+   {
+    "question": "What is the capital of Canada?",
+    "answer": "The capital of Canada is Ottawa.",
+    "right": true
+   },
+   {
+    "question": "What is the chemical symbol for gold?",
+    "answer": "The chemical symbol for gold is Au.",
+    "right": true
+   },
+   {
+    "question": "Which planet is the largest in our solar system?",
+    "answer": "Jupiter is the largest planet in our solar system.",
+    "right": true
+   },
+   {
+    "question": "Who wrote the play Romeo and Juliet?",
+    "answer": "William Shakespeare wrote the play Romeo and Juliet.",
+    "right": true
+   },
+   {
+    "question": "In which year did the first humans land on the Moon?",
+    "answer": "The first humans landed on the Moon in 1969.",
+    "right": true
+   },
+   {
+    "question": "What is the longest river in South America?",
+    "answer": "The longest river in South America is the Amazon River.",
+    "right": true
+   },
+   {
+    "question": "Which gas do plants take in for photosynthesis?",
+    "answer": "Plants take in carbon dioxide for photosynthesis.",
+    "right": true
+   },
+   {
+    "question": "How many bones does an adult human have?",
+    "answer": "An adult human has 206 bones.",
+    "right": true
+   },
+   {
+    "question": "What is the currency of Japan?",
+    "answer": "The currency of Japan is the Japanese Yen.",
+    "right": true
+   },
+   {
+    "question": "Which element has the atomic number 1?",
+    "answer": "Hydrogen.",
+    "right": true
+   },
+   {
+    "question": "Who painted the Mona Lisa?",
+    "answer": "The Mona Lisa was painted by Leonardo da Vinci.",
+    "right": true
+   },
+   {
+    "question": "What is the freezing point of water in degrees Fahrenheit?",
+    "answer": "The freezing point of water is 32 degrees Fahrenheit.",
+    "right": true
+   },
+   {
+    "question": "Which ocean lies between Europe and North America?",
+    "answer": "The Atlantic Ocean lies between Europe and North America.",
+    "right": true
+   },
+   {
+    "question": "What is the square root of 144?",
+    "answer": "The square root of 144 is 12.",
+    "right": true
+   },
+   {
+    "question": "Which animal is the largest on Earth?",
+    "answer": "The blue whale is the largest animal on Earth.",
+    "right": true
+   },
+   {
+    "question": "What language is spoken in Brazil?",
+    "answer": "The primary language spoken in Brazil is Portuguese.",
+    "right": true
+   },
+   {
+    "question": "In which country is the city of Marrakesh?",
+    "answer": "The city of Marrakesh is in Morocco.",
+    "right": true
+   },
+   {
+    "question": "Who developed the theory of general relativity?",
+    "answer": "The theory of general relativity was developed by Albert Einstein.",
+    "right": true
+   },
+   {
+    "question": "What do you call a baby kangaroo?",
+    "answer": "A baby kangaroo is called a joey.",
+    "right": true
+   },
+   {
+    "question": "What is 17 times 6?",
+    "answer": "17 times 6 is 102.",
+    "right": true
+   },
+   {
+    "question": "What is 144 divided by 9?",
+    "answer": "144 divided by 9 equals 16.",
+    "right": true
+   },
+   {
+    "question": "What is 389 plus 476?",
+    "answer": "389 + 476 = 865.",
+    "right": true
+   },
+   {
+    "question": "What is 1000 minus 377?",
+    "answer": "1000 - 377 = 623.",
+    "right": true
+   },
+   {
+    "question": "What is 15 percent of 80?",
+    "answer": "15% of 80 is 12.",
+    "right": true
+   },
+   {
+    "question": "What is 2 to the power of 9?",
+    "answer": "2 to the power of 9 is 512.",
+    "right": true
+   },
+   {
+    "question": "What is 7 factorial?",
+    "answer": "7 factorial (7!) is 5040.",
+    "right": true
+   },
+   {
+    "question": "What is 23 times 11?",
+    "answer": "23 times 11 is 253.",
+    "right": true
+   },
+   {
+    "question": "What is the sum of the numbers from 1 to 20?",
+    "answer": "The sum of the numbers from 1 to 20 is 210.",
+    "right": true
+   },
+   {
+    "question": "What is three quarters of 200?",
+    "answer": "Three quarters of 200 is 150.",
+    "right": true
+   },
+   {
+    "question": "How many minutes are there in 3.5 hours?",
+    "answer": "210 minutes.",
+    "right": true
+   },
+   {
+    "question": "What is the next prime number after 31?",
+    "answer": "The next prime number after 31 is 37.",
+    "right": true
+   },
+   {
+    "question": "Tom has 5 boxes with 12 pencils each. He gives away 17 pencils. How many pencils are left?",
+    "answer": "Tom has 43 pencils left.",
+    "right": true
+   },
+   {
+    "question": "A train travels 180 km in 2 hours. How far does it travel in 5 hours at the same speed?",
+    "answer": "The train travels 450 km in 5 hours at the same speed.",
+    "right": true
+   },
+   {
+    "question": "A shirt costs 40 dollars and is reduced by 25 percent. What is the new price?",
+    "answer": "The new price of the shirt is $30.",
+    "right": true
+   },
+   {
+    "question": "Anna is 4 years older than Ben. Together they are 28. How old is Ben?",
+    "answer": "Let Ben's age be x. Then Anna's age is x + 4. Together, x + (x + 4) = 28. Solving, 2x + 4 = 28, 2x = 24, x = 12. So Ben is 12 years old.",
+    "right": true
+   },
+   {
+    "question": "A rectangle is 8 cm long and 5 cm wide. What is its area?",
+    "answer": "The area of the rectangle is 40 square centimeters.",
+    "right": true
+   },
+   {
+    "question": "If today is Wednesday, which day will it be in 10 days?",
+    "answer": "It will be Sunday in 10 days.",
+    "right": false
+   },
+   {
+    "question": "Lisa reads 15 pages a day. How many days does she need for a book with 240 pages?",
+    "answer": "Lisa needs 16 days to read a 240-page book at 15 pages per day.",
+    "right": true
+   },
+   {
+    "question": "A bottle holds 750 ml. How many full 200 ml glasses can you pour from it?",
+    "answer": "You can pour 3 full 200 ml glasses from a 750 ml bottle.",
+    "right": true
+   },
+   {
+    "question": "What comes next: 2, 6, 18, 54?",
+    "answer": "66",
+    "right": false
+   },
+   {
+    "question": "I have 3 apples, eat one and buy 6 more. How many do I have?",
+    "answer": "You have 5 apples.",
+    "right": false
+   },
+   {
+    "question": "Was ist die Hauptstadt von Italien?",
+    "answer": "Die Hauptstadt von Italien ist Rom.",
+    "right": true
+   },
+   {
+    "question": "Wie heißt der höchste Berg der Welt?",
+    "answer": "Der höchste Berg der Welt ist der Mount Everest.",
+    "right": true
+   },
+   {
+    "question": "Wie viele Tage hat ein Schaltjahr?",
+    "answer": "Ein Schaltjahr hat 366 Tage.",
+    "right": true
+   },
+   {
+    "question": "Was ist das Gegenteil von \"groß\"?",
+    "answer": "Kleingedruckt.",
+    "right": true
+   },
+   {
+    "question": "Übersetze ins Englische: Der Hund schläft.",
+    "answer": "The dog is sleeping.",
+    "right": true
+   },
+   {
+    "question": "Wie viele Beine hat eine Spinne?",
+    "answer": "Eine Spinne besitzt acht Beine.",
+    "right": true
+   },
+   {
+    "question": "Welche Farbe entsteht aus Blau und Gelb?",
+    "answer": "Blau und Gelb mischen sich zu Grün.",
+    "right": true
+   },
+   {
+    "question": "Was ist 12 mal 12?",
+    "answer": "12 mal 12 ergibt 144.",
+    "right": true
+   },
+   {
+    "question": "Spell the word \"cat\" backwards.",
+    "answer": "Tac.",
+    "right": true
+   },
+   {
+    "question": "What is the plural of \"mouse\" (the animal)?",
+    "answer": "Mice.",
+    "right": true
+   },
+   {
+    "question": "What is the past tense of \"to go\"?",
+    "answer": "The past tense of \"to go\" is \"went.\"",
+    "right": true
+   },
+   {
+    "question": "Which word does not belong: apple, banana, carrot, cherry?",
+    "answer": "Carrot.",
+    "right": true
+   },
+   {
+    "question": "In Python, what does len([4, 5, 6]) return?",
+    "answer": "The `len([4, 5, 6])` returns `3`.",
+    "right": true
+   },
+   {
+    "question": "In Python, what does 'ab' * 3 give?",
+    "answer": "'ab' * 3 gives 'ababab'.",
+    "right": true
+   },
+   {
+    "question": "Which HTML tag makes the largest heading?",
+    "answer": "The `<h1>` tag makes the largest heading.",
+    "right": true
+   },
+   {
+    "question": "What does CPU stand for?",
+    "answer": "CPU stands for Central Processing Unit.",
+    "right": true
+   },
+   {
+    "question": "Convert the binary number 1010 to decimal.",
+    "answer": "The binary number 1010 is equal to 10 in decimal.",
+    "right": true
+   },
+   {
+    "question": "How many bits are in one byte?",
+    "answer": "One byte consists of 8 bits.",
+    "right": true
+   }
+  ]
+ }
+]
