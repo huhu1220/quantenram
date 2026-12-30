@@ -1,6 +1,10 @@
 {
-  "deepseek-v4.1-flash": {"name": "DeepSeek V4.1 Flash 1214", "moe_layers": 40, "n_experts": 384, "top_k": 6, "expert_params": 35389440, "other_gb": 8.2, "source": "config.json of deepseek-ai/DeepSeek-V4.1-Flash-1214; resident part (7.6 GiB) from arXiv 2610.36564"},
-  "qwen3-30b-a3b": {"name": "Qwen3 30B A3B", "moe_layers": 48, "n_experts": 128, "top_k": 8, "expert_params": 4718592, "other_gb": 1.0, "source": "config.json; other parts at 8 bits"},
-  "ling-mini-2.0": {"name": "Ling-mini 2.0", "moe_layers": 19, "n_experts": 256, "top_k": 8, "expert_params": 3145728, "other_gb": 1.0, "source": "config.json; other parts at 8 bits"},
-  "olmoe": {"name": "OLMoE 1B 7B", "moe_layers": 16, "n_experts": 64, "top_k": 8, "expert_params": 6291456, "other_gb": 0.5, "source": "config.json; other parts at 8 bits"}
+  "deepseek-v4.1-flash": {"name": "DeepSeek V4.1 Flash 1214", "moe_layers": 40, "n_experts": 384, "top_k": 6, "expert_params": 35389440, "other_gb": 8.2, "source": "config.json of deepseek-ai/DeepSeek-V4.1-Flash-1214. Always in RAM: 7.6 GiB, from arXiv 2610.36564. The n-gram memory (203 GB) stays on the SSD"},
+  "qwen4-35b-a3b": {"name": "Qwen4 35B A3B", "moe_layers": 40, "n_experts": 256, "top_k": 8, "expert_params": 3145728, "other_gb": 2.8, "source": "config.json and tensor sizes of Qwen/Qwen4-35B-A3B. Always in RAM: everything except experts, images and the n-gram table, at 8 bits"},
+  "gpt-oss-120b": {"name": "gpt-oss 120B", "moe_layers": 36, "n_experts": 128, "top_k": 4, "expert_params": 24883200, "other_gb": 2.1, "source": "config.json and tensor sizes of openai/gpt-oss-120b, other parts at 8 bits"},
+  "gpt-oss-20b": {"name": "gpt-oss 20B", "moe_layers": 24, "n_experts": 32, "top_k": 4, "expert_params": 24883200, "other_gb": 1.8, "source": "config.json and tensor sizes of openai/gpt-oss-20b, other parts at 8 bits"},
+  "qwen3-30b-a3b": {"name": "Qwen3 30B A3B", "moe_layers": 48, "n_experts": 128, "top_k": 8, "expert_params": 4718592, "other_gb": 1.5, "source": "config.json of Qwen/Qwen3-30B-A3B, other parts at 8 bits"},
+  "minicpm5-15b": {"name": "MiniCPM5 15B A2.5B", "moe_layers": 27, "n_experts": 160, "top_k": 16, "expert_params": 3145728, "other_gb": 1.4, "source": "config.json and tensor sizes of openbmb/MiniCPM5-15B-A2.5B, other parts at 8 bits"},
+  "ling-mini-2.0": {"name": "Ling-mini 2.0", "moe_layers": 19, "n_experts": 256, "top_k": 8, "expert_params": 3145728, "other_gb": 1.0, "source": "config.json and tensor sizes of inclusionAI/Ling-mini-2.0, other parts at 8 bits"},
+  "olmoe": {"name": "OLMoE 1B 7B", "moe_layers": 16, "n_experts": 64, "top_k": 8, "expert_params": 6291456, "other_gb": 0.5, "source": "config.json of allenai/OLMoE-1B-7B-0924, other parts at 8 bits"}
 }

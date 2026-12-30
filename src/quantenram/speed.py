@@ -38,25 +38,37 @@ class Model:
         return min(self.n_experts, ram_for_experts_gb * GB / self.expert_bytes(bits) / self.moe_layers)
 
 
+def reach(slots: float, n_experts: int, top_k: int) -> float:
+    """How far the RAM reaches, on a logarithmic scale.
+
+    0: only the experts that one token uses fit. 1: all experts fit. Every doubling of the RAM moves
+    you by the same step. On this scale models of very different size follow nearly the same curve.
+    """
+    return float(np.log(slots / top_k) / np.log(n_experts / top_k))
+
+
+def slots_at(reach: float, n_experts: int, top_k: int) -> float:
+    return top_k * (n_experts / top_k) ** reach
+
+
 def rule_of_thumb() -> dict:
-    """Miss rates against RAM, averaged over all traced models (see results/curve.json)."""
+    """Miss rates against reach, averaged over all traced models (made by tools/make_curve.py)."""
     return json.loads(resources.files("quantenram").joinpath("curve.json").read_text())
 
 
-def miss_rate(relative_slots: float, rule: str = "lru", curve: dict | None = None) -> float:
-    """``relative_slots``: experts per layer in RAM divided by the experts one token uses."""
+def miss_rate(slots: float, n_experts: int, top_k: int, rule: str = "lru", curve: dict | None = None) -> float:
+    """Estimated share of needed experts that are not in RAM."""
     c = curve or rule_of_thumb()
-    if relative_slots <= 0:
-        return 1.0
-    x, y = np.log(np.array(c["relative_slots"])), np.array(c[rule]["mean"])
-    if relative_slots < c["relative_slots"][0]:  # between "nothing fits" and the first measured point
-        return float(1 - (1 - y[0]) * relative_slots / c["relative_slots"][0])
-    return float(np.interp(np.log(relative_slots), x, y))
+    if slots >= n_experts:
+        return 0.0
+    if slots <= top_k:  # between "nothing fits" and the first measured point
+        return float(1 - (1 - c[rule]["mean"][0]) * max(0.0, slots) / top_k)
+    return float(np.interp(reach(slots, n_experts, top_k), c["reach"], c[rule]["mean"]))
 
 
 def ceiling(model: Model, ram_for_experts_gb: float, ssd_gb_per_s: float, bits: float = 4.5, rule: str = "lru",
             curve: dict | None = None) -> dict:
     slots = model.slots(ram_for_experts_gb, bits)
-    miss = 0.0 if slots >= model.n_experts else miss_rate(slots / model.top_k, rule, curve)
+    miss = miss_rate(slots, model.n_experts, model.top_k, rule, curve)
     gb = miss * model.reads_everything(bits)
     return dict(slots=slots, miss=miss, gb_per_token=gb, tokens_per_s=float("inf") if gb == 0 else ssd_gb_per_s / gb)
