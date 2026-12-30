@@ -54,7 +54,7 @@ def _f(a: np.ndarray):
 class Pantry:
     """A model on the SSD with ``slots`` experts per layer in RAM."""
 
-    def __init__(self, folder: str | Path, slots: int, price: float = 0.0, length: int = 2048, readers: int = 4):
+    def __init__(self, folder: str | Path, slots: int, price: float | dict[int, float] = 0.0, length: int = 2048, readers: int = 4):
         self.dir = Path(folder)
         meta = json.loads((self.dir / "pantry.json").read_text())
         self.s, self.stride, self.price, self.k = meta["spec"], meta["stride"], price, kernel()
@@ -126,7 +126,10 @@ class Pantry:
         y = self.mul(n + "qkv", x)
         if n + "bias" in self.a:
             y += self.a[n + "bias"]
-        q, k, v = y[: h * d], y[h * d : (h + kv) * d], y[(h + kv) * d :]
+        wide = 2 * h if s.get("gated") else h
+        q, k, v = y[: wide * d], y[wide * d : (wide + kv) * d], y[(wide + kv) * d :]
+        if s.get("gated"):
+            q, gate = q.reshape(h, 2, d).transpose(1, 0, 2).reshape(2, -1)
         if s["qk_norm"] == "full":
             q, k = self.norm(q, n + "norm_q"), self.norm(k, n + "norm_k")
         q, k = q.reshape(kv, h // kv, d), k.reshape(kv, d)
@@ -136,7 +139,8 @@ class Pantry:
         score = self.turn(q) @ self.keys[i, :, : t + 1].transpose(0, 2, 1) * (s["attn_scale"] or d**-0.5)
         score = np.exp(score - score.max(-1, keepdims=True))
         score /= score.sum(-1, keepdims=True)
-        return self.mul(n + "out", (score @ self.values[i, :, : t + 1]).reshape(-1))
+        out = (score @ self.values[i, :, : t + 1]).reshape(-1)
+        return self.mul(n + "out", out / (1 + np.exp(-gate)) if s.get("gated") else out)
 
     def route(self, i: int, m: int, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         s, n = self.s, f"{i}."
@@ -149,9 +153,10 @@ class Pantry:
         else:
             score = logits
         points = (score + self.a[n + "router_bias"] if n + "router_bias" in self.a else score).astype(np.float64)
-        if self.price:
+        price = self.price.get(i, 0.0) if isinstance(self.price, dict) else self.price
+        if price:
             lead = points.max() - np.partition(points, -s["top_k"] - 1)[-s["top_k"] - 1]
-            points = points - self.price * lead * (self.place[m] < 0)
+            points = points - price * lead * (self.place[m] < 0)
         idx = pick_experts(points[None], s["top_k"], s["groups"], s["top_groups"])[0]
         w = score[idx]
         if s["score"] == "softmax_topk":

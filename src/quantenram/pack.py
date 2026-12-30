@@ -83,7 +83,8 @@ def pack(source: str | Engine, folder: str | Path, progress=print, **checkpoint_
                 rest.matrix(n + "qkv", g(a + "query_key_value.weight"))
                 rest.matrix(n + "out", g(a + "dense.weight"))
             else:
-                rest.matrix(n + "qkv", torch.cat([g(f"{a}{c}_proj.weight") for c in "qkv"]))
+                first = "q_gate" if a + "q_gate_proj.weight" in e.w else "q"
+                rest.matrix(n + "qkv", torch.cat([g(f"{a}{c}_proj.weight") for c in (first, "k", "v")]))
                 rest.matrix(n + "out", g(a + "o_proj.weight"))
                 if f"{a}q_proj.bias" in e.w:
                     rest.vector(n + "bias", torch.cat([g(f"{a}{c}_proj.bias") for c in "qkv"]))

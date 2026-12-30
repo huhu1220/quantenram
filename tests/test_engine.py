@@ -28,6 +28,9 @@ MODELS = {
                          kv_lora_rank=16, q_lora_rank=20, qk_rope_head_dim=8, qk_nope_head_dim=8, v_head_dim=16,
                          routed_scaling_factor=2.5, norm_topk_prob=True)),
 }
+if hasattr(tf, "MiniCPM5MoeConfig"):  # new in transformers 5
+    MODELS["minicpm5_moe"] = (tf.MiniCPM5MoeConfig, tf.MiniCPM5MoeForCausalLM,
+                              dict(SMALL, head_dim=16, intermediate_size=64, moe_intermediate_size=32, n_routed_experts=16, num_experts_per_tok=4))
 
 
 @pytest.mark.parametrize("name", MODELS)
@@ -35,7 +38,7 @@ def test_same_logits_as_transformers(name, tmp_path):
     config, model, kw = MODELS[name]
     torch.manual_seed(0)
     reference = model(config(**kw)).float().eval()
-    if name == "deepseek_v3":  # the correction bias starts at zero, give it something to do
+    if name in ("deepseek_v3", "minicpm5_moe"):  # the correction bias starts at zero, give it something to do
         for layer in reference.model.layers[1:]:
             layer.mlp.gate.e_score_correction_bias.copy_(torch.randn(16) * 0.2)
     reference.save_pretrained(tmp_path)

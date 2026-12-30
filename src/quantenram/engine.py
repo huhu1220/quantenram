@@ -5,7 +5,7 @@ machine with 16 GB of RAM and no GPU. This is a measuring instrument, not a chat
 it processes whole documents at once and never generates text.
 
 Supported checkpoints (``model_type`` in config.json):
-``olmoe``, ``qwen2_moe``, ``qwen3_moe``, ``granitemoe``, ``bailing_moe`` (Ling), ``deepseek_v3``.
+``olmoe``, ``qwen2_moe``, ``qwen3_moe``, ``granitemoe``, ``bailing_moe`` (Ling), ``deepseek_v3``, ``minicpm5_moe``.
 Every family is checked against the reference code in ``transformers`` in ``tests/test_engine.py``
 (Ling shares its routing code path with ``deepseek_v3`` and its attention path with the others).
 """
@@ -101,6 +101,7 @@ class Spec:
     embed: str = "model.embed_tokens.weight"
     qk_norm: str | None = None  # None, "head" (per head) or "full" (whole projection)
     fused_qkv: bool = False
+    gated: bool = False  # the query matrix also makes a gate for the output of the attention
     mla: dict | None = None
     score: str = "softmax"  # softmax, softmax_topk (only over the chosen ones), sigmoid
     normalize: bool = False
@@ -134,7 +135,8 @@ def read_spec(cfg: dict) -> Spec:
     base = dict(
         family=t, layers=cfg["num_hidden_layers"], hidden=cfg["hidden_size"], heads=heads,
         kv_heads=cfg.get("num_key_value_heads") or heads, head_dim=head_dim, rope_dim=head_dim,
-        rope_theta=cfg.get("rope_theta") or rope.get("rope_theta", 10000.0), eps=cfg["rms_norm_eps"],
+        rope_theta=cfg.get("rope_theta") or rope.get("rope_theta", 10000.0),
+        eps=cfg.get("rms_norm_eps", 1e-5 if t == "olmoe" else 1e-6),  # some files leave out the default
     )
     k = cfg["num_experts_per_tok"]
     n = next((cfg[key] for key in ("num_experts", "num_local_experts", "n_routed_experts") if cfg.get(key)), None)
@@ -156,6 +158,10 @@ def read_spec(cfg: dict) -> Spec:
                     dense_layers=tuple(range(cfg.get("first_k_dense_replace", 0))), embed="model.word_embeddings.weight",
                     qk_norm="head" if cfg.get("use_qk_norm") else None, fused_qkv=True, score="sigmoid", normalize=True,
                     scale=cfg["routed_scaling_factor"], groups=cfg["n_group"], top_groups=cfg["topk_group"])
+    if t == "minicpm5_moe":
+        return Spec(**base, experts=n, top_k=k, expert_width=cfg["moe_intermediate_size"], gated=True,
+                    dense_layers=tuple(range(cfg.get("first_k_dense_replace", 1))), score="sigmoid", normalize=cfg.get("norm_topk_prob", True),
+                    scale=cfg["routed_scaling_factor"], groups=cfg.get("n_group", 1), top_groups=cfg.get("topk_group", 1))
     if t == "deepseek_v3":
         mla = {n: cfg[n] for n in ("q_lora_rank", "kv_lora_rank", "qk_nope_head_dim", "qk_rope_head_dim", "v_head_dim")}
         mla["interleave"] = cfg.get("rope_interleave", True)
@@ -237,12 +243,15 @@ class Engine:
             nq, nk = g(a + "query_layernorm.weight"), g(a + "key_layernorm.weight")
             sizes = [s.heads * s.head_dim, s.kv_heads * s.head_dim, s.kv_heads * s.head_dim]
         else:
-            wq, wk, wv = ((g(f"{a}{c}_proj.weight"), mb(f"{a}{c}_proj.bias")) for c in "qkv")
+            first = "q_gate" if a + "q_gate_proj.weight" in self.w else "q"
+            wq, wk, wv = ((g(f"{a}{c}_proj.weight"), mb(f"{a}{c}_proj.bias")) for c in (first, "k", "v"))
             out = g(a + "o_proj.weight")
             nq, nk = (g(a + "q_norm.weight"), g(a + "k_norm.weight")) if s.qk_norm else (None, None)
         result = []
         for x in streams:
             q, k, v = F.linear(x, fused).split(sizes, -1) if s.fused_qkv else (F.linear(x, *wq), F.linear(x, *wk), F.linear(x, *wv))
+            if s.gated:
+                q, gate = (t.reshape(n, length, -1) for t in q.view(n, length, s.heads, -1).chunk(2, -1))
             if s.qk_norm == "full":
                 q, k = rms_norm(q, nq, s.eps), rms_norm(k, nk, s.eps)
             if s.clip_qkv:
@@ -253,8 +262,8 @@ class Engine:
             q, k = rope(q), rope(k)
             rep = s.heads // s.kv_heads
             k, v = k.repeat_interleave(rep, 1), v.repeat_interleave(rep, 1)
-            y = F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=s.attn_scale)
-            result.append(F.linear(y.transpose(1, 2).reshape(n, length, -1), out))
+            y = F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=s.attn_scale).transpose(1, 2).reshape(n, length, -1)
+            result.append(F.linear(y * torch.sigmoid(gate) if s.gated else y, out))
         return result
 
     def _latent_attention(self, a: str, streams: list[torch.Tensor], rope: Rotary) -> list[torch.Tensor]:
