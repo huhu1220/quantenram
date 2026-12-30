@@ -1,0 +1,99 @@
+{
+ "model": "inclusionAI/Ling-mini-2.0",
+ "n_experts": 256,
+ "title": "Ling-mini 2.0 (16 billion parameters, 33 GB as published)",
+ "machine": "two cores of a cloud server (Intel Xeon, 2.1 GHz)",
+ "ssd": "reads of 2 MB at 3 to 4 GB per second",
+ "how": "tools/benchmark.py: a Wikipedia article read token by token, 100 tokens to warm up, 300 measured, one process per row. RAM is the peak of the whole program.",
+ "rows": [
+  {
+   "slots": 16,
+   "price": 0.0,
+   "tokens": 300,
+   "tokens_per_s": 7.3988,
+   "miss": 0.4824,
+   "gb_per_token": 0.1442,
+   "read_share": 0.4274,
+   "ssd_gb_per_s": 2.4959,
+   "peak_ram_gib": 1.3304,
+   "accuracy": 0.5533,
+   "nll": 2.5736
+  },
+  {
+   "slots": 16,
+   "price": 0.2,
+   "tokens": 300,
+   "tokens_per_s": 9.1138,
+   "miss": 0.2754,
+   "gb_per_token": 0.0823,
+   "read_share": 0.3029,
+   "ssd_gb_per_s": 2.4759,
+   "peak_ram_gib": 1.3307,
+   "accuracy": 0.5467,
+   "nll": 2.6338
+  },
+  {
+   "slots": 40,
+   "price": 0.0,
+   "tokens": 300,
+   "tokens_per_s": 9.0293,
+   "miss": 0.2982,
+   "gb_per_token": 0.0891,
+   "read_share": 0.3033,
+   "ssd_gb_per_s": 2.6533,
+   "peak_ram_gib": 2.1655,
+   "accuracy": 0.5567,
+   "nll": 2.5824
+  },
+  {
+   "slots": 40,
+   "price": 0.2,
+   "tokens": 300,
+   "tokens_per_s": 10.7921,
+   "miss": 0.1456,
+   "gb_per_token": 0.0435,
+   "read_share": 0.1818,
+   "ssd_gb_per_s": 2.582,
+   "peak_ram_gib": 2.1657,
+   "accuracy": 0.55,
+   "nll": 2.5972
+  },
+  {
+   "slots": 256,
+   "price": 0.0,
+   "tokens": 300,
+   "tokens_per_s": 12.4478,
+   "miss": 0.0194,
+   "gb_per_token": 0.0058,
+   "read_share": 0.056,
+   "ssd_gb_per_s": 1.2916,
+   "peak_ram_gib": 6.9228,
+   "accuracy": 0.5533,
+   "nll": 2.5897
+  }
+ ],
+ "comparison": {
+  "how": "Same prompt (100 tokens of a Wikipedia article), 60 new tokens, greedy. Both programs ran in a control group that limits all their memory, page cache included. llama.cpp from llama-cpp-python 0.3.38, Q4_0 file of 9.4 GB, memory mapped, --no-repack, 2 threads. quantenram: experts at 5 bits including overhead, the rest at 9.",
+  "rows": [
+   {
+    "limit_mib": 1400,
+    "llama_cpp": 5.15,
+    "unchanged": 8.1,
+    "forage": 9.4,
+    "slots": 16
+   },
+   {
+    "limit_mib": 2250,
+    "llama_cpp": 7.24,
+    "unchanged": 9.1,
+    "forage": 11.2,
+    "slots": 40
+   }
+  ],
+  "everything_in_ram": {
+   "llama_cpp_repacked": 16.3,
+   "llama_cpp_mapped": 13.9,
+   "quantenram": 12.5
+  }
+ }
+}

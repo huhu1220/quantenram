@@ -1,0 +1,8 @@
+{
+  "source": "DeepInfer-Mac, arXiv 2610.36564, DeepSeek V4.1 Flash on a MacBook with 24 GB",
+  "how": "4.495 GiB of expert cache; 2.02 GiB read per token at 37.9 % hits means 13.9 MiB per expert, so 8.3 experts per layer, 1.38 times what one token uses. One pool for all layers, their own texts.",
+  "points": [
+    {"slots": 8.3, "n_experts": 384, "top_k": 6, "reach": 0.078, "found": 0.365, "rule": "lru"},
+    {"slots": 8.3, "n_experts": 384, "top_k": 6, "reach": 0.078, "found": 0.596, "rule": "perfect"}
+  ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pantry speed limit</title>
+<meta name="claude:search" content="Calculator that shows how fast a Mixture-of-Experts language model can run when it does not fit into RAM and is streamed from the SSD. Pick a model, RAM and SSD speed; a wall of jars shows how many experts fit, two big numbers show the limit in tokens per second with a normal cache and with perfect prediction. Also known as: will it run, MoE offloading calculator, QuantenRAM.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0716);--ink:light-dark(#24101c,#fbeef4);--soft:light-dark(#6b4c5e,#cfaebf);--wall:light-dark(#4a0d33,#3a0a28);--jar:#7d3a62;--have:#ffc02e;--hot:light-dark(#d8232a,#ff6b57);--line:light-dark(#e6d6df,#4d2a40);--band:light-dark(#fff3d1,#33131f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--wall);color:#fff}.top p{color:#f0d9e6;margin-top:12px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.ctl{display:grid;gap:16px}.ctl label{display:grid;gap:6px;font-weight:600}.ctl .v{float:right;font-weight:800;color:var(--have)}
+.ctl select{font:600 16px Figtree,sans-serif;min-height:46px;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#24101c;width:100%}
+.ctl input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--have)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#wall{display:block;width:100%;height:auto}.cap{font-size:15px;color:#f0d9e6;margin-top:10px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band top"><div class="in">
+<h1>How fast can it run on your computer?</h1>
+<p>A big language model is a pantry with thousands of jars. Every word needs a few of them, but always different ones. Your RAM is the counter: what is not on it has to be fetched from the SSD, and that sets a speed limit.</p>
+<div class="cols">
+<form class="ctl" onsubmit="return false">
+<label>Model<select id="model"></select></label>
+<label><span>RAM in your computer <span class="v" id="ramv"></span></span><input type="range" id="ram" min="0" max="10" step="1" value="4"></label>
+<label><span>SSD reads <span class="v" id="ssdv"></span></span><input type="range" id="ssd" min="1" max="15" step="0.5" value="5"></label>
+<div class="two">
+<label>Precision of the experts<select id="bits"><option value="2.5">about 2 bits</option><option value="3.5">about 3 bits</option><option value="4.5" selected>about 4 bits</option><option value="8">8 bits</option></select></label>
+<label>Used by the system<select id="sys"><option value="3">3 GB</option><option value="5" selected>5 GB</option><option value="8">8 GB</option></select></label>
+</div>
+</form>
+<div><svg id="wall" role="img" aria-label="Jars of one layer of the model, the ones that fit into RAM are yellow"></svg><p class="cap" id="cap"></p></div>
+</div></div></section>
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}.big{font-size:clamp(46px,8vw,92px)}.res p{color:var(--soft)}.res b{display:block;font-size:18px;margin-bottom:4px}
+.res .hot{color:var(--hot)}#says{margin-top:24px;font-size:18px;font-weight:600}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<div class="res" aria-live="polite">
+<div><b>With the usual cache</b><div class="big" id="n1"></div><p id="t1"></p></div>
+<div><b>With a perfect crystal ball</b><div class="big hot" id="n2"></div><p id="t2"></p></div>
+</div>
+<p id="says"></p>
+</div></section>
+<style>
+.fig{background:var(--band)}#chart{display:block;width:100%;height:clamp(320px,46vw,440px);margin-top:20px}#chart text{fill:var(--ink);font:600 13px Figtree,sans-serif}.note{color:var(--soft);margin-top:12px;font-size:15px}
+</style>
+<section class="band fig"><div class="in">
+<h2 id="h2curve"></h2>
+<svg id="chart" role="img" aria-label="Share of experts found in RAM against the room in RAM, for all measured models"></svg>
+<p class="note" id="cnote"></p>
+</div></section>
+<style>
+.bars{display:grid;gap:14px;margin-top:22px}.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 18px;align-items:center}.row b{font-weight:700}.bar{height:34px;border-radius:6px;background:var(--wall);color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:700;white-space:nowrap}.bar.ball{background:var(--hot)}.row small{grid-column:2;color:var(--soft);font-size:15px;margin-top:-4px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.row small{grid-column:1}}
+</style>
+<section class="band"><div class="in">
+<h2>Cheaper than a crystal ball: eat what is on the counter</h2>
+<p style="margin-top:12px" id="ftext"></p>
+<div class="bars" id="bars"></div>
+<p class="note">The idea of preferring experts that are already in memory is not ours. It is known as <a href="https://arxiv.org/abs/2412.00099">Cache-Prior</a>, and <a href="https://arxiv.org/abs/2611.20119">CECAR</a> showed before us that it beats perfect prediction. We measured it again, on small computers without a GPU.</p>
+</div></section>
+<style>.end{background:var(--wall);color:#fff}.end p{color:#f0d9e6}.end .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:20px}.end h3{margin:0 0 6px;font:700 18px Figtree,sans-serif}</style>
+<section class="band end"><div class="in">
+<h2>What these numbers leave out</h2>
+<div class="g">
+<div><h3>It is a limit, not a promise</h3><p>Only the time for reading experts counts here. Computing, attention and other programs come on top, so the real speed is lower.</p></div>
+<div><h3>Measured on other models</h3><p id="measured"></p></div>
+<div><h3>Check it yourself</h3><p>Code, traces and all results: <a href="https://github.com/huhu1220/quantenram">github.com/huhu1220/quantenram</a>. Adding a model takes one command.</p></div>
+</div></div></section>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),RAM=[8,12,16,24,32,48,64,96,128,192,256],C=D.curve;
+$('model').innerHTML=Object.entries(D.known).map(([k,m])=>`<option value="${k}">${m.name}</option>`).join('');
+const interp=(slots,n,k,a)=>{const x=C.reach;if(slots>=n)return 0;if(slots<=k)return 1-(1-a[0])*Math.max(0,slots)/k;const r=Math.log(slots/k)/Math.log(n/k);for(let i=1;i<x.length;i++)if(r<=x[i])return a[i-1]+(r-x[i-1])/(x[i]-x[i-1])*(a[i]-a[i-1]);return 0};
+const fmt=v=>v>=100?Math.round(v):v>=10?v.toFixed(0):v.toFixed(1);
+let S={};
+const calc=()=>{const m=D.known[$('model').value],ram=RAM[$('ram').value],ssd=+$('ssd').value,b=+$('bits').value,room=ram-$('sys').value-m.other_gb,eb=m.expert_params*b/8/1e9,all=m.moe_layers*m.top_k*eb,slots=Math.max(0,Math.min(m.n_experts,room/eb/m.moe_layers)),full=slots>=m.n_experts,r=slots>0?Math.log(slots/m.top_k)/Math.log(m.n_experts/m.top_k):-1;
+const f=a=>interp(slots,m.n_experts,m.top_k,a),l=f(C.lru.mean),p=f(C.perfect.mean);S={m,ram,ssd,room,slots,full,r,l,p,all};draw()};
+const wall=()=>{const {m,slots}=S,n=m.n_experts,c=n>200?32:16,rows=Math.ceil(n/c),w=100/c,h=w*1.25,H=rows*(h+w*.35)+4;let s='';for(let i=0;i<n;i++){const x=(i%c)*w+w*.12,y=Math.floor(i/c)*(h+w*.35)+1,on=i<Math.round(slots);s+=`<g fill="${on?'var(--have)':'var(--jar)'}"><rect x="${x+w*.1}" y="${y}" width="${w*.56}" height="${h*.16}" rx="${w*.06}"/><rect x="${x}" y="${y+h*.2}" width="${w*.76}" height="${h*.78}" rx="${w*.16}"/></g><rect x="${x+w*.12}" y="${y+h*.46}" width="${w*.52}" height="${h*.26}" fill="${on?'#fff':'#a5658a'}" rx=".2"/>`}for(let r=0;r<rows;r++)s+=`<rect x="0" y="${(r+1)*(h+w*.35)-w*.3+.9}" width="100" height="${w*.12}" fill="#2a0419"/>`;$('wall').setAttribute('viewBox',`0 0 100 ${H}`);$('wall').innerHTML=s};
+const draw=()=>{const {m,ram,ssd,room,slots,full,l,p,all}=S;$('ramv').textContent=ram+' GB';$('ssdv').textContent=ssd+' GB per second';wall();
+$('cap').textContent=room<=0?`Too little RAM: ${m.other_gb} GB of this model must always stay in memory.`:full?`All ${m.n_experts} experts of every layer fit into RAM.`:`${Math.round(slots)} of the ${m.n_experts} experts in each layer fit on the counter. One token uses ${m.top_k} of them, in each of ${m.moe_layers} layers.`;
+const show=(n,t,x,who)=>{if(room<=0){$(n).textContent='0';$(t).textContent='The model cannot start.';return}if(x===0){$(n).textContent='No limit';$(t).textContent='Nothing has to be fetched. Now only computing takes time.';return}const g=x*all;$(n).textContent=fmt(ssd/g);$(t).textContent=`tokens per second at most. ${Math.round(100*(1-x))}% of the experts are there, ${g.toFixed(2)} GB must be read per token.`};
+show('n1','t1',l);show('n2','t2',p);
+$('says').textContent=room<=0||full?'':`No prediction can be more than ${(l/p).toFixed(1)} times as fast here. Beyond that, the model has to choose differently, see below.`;chart()};
+const chart=()=>{const e=$('chart'),W=e.clientWidth||700,H=e.clientHeight||400,L=44,R=14,T=14,B=46,X=v=>L+(W-L-R)*v,Y=v=>T+(H-T-B)*(1-v);let s='';
+for(const v of [0,.25,.5,.75,1])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`;
+for(const [v,t,g] of [[0,'one token','start'],[.5,'halfway','middle'],[1,'all experts','end']])s+=`<text x="${X(v)}" y="${H-B+20}" text-anchor="${g}">${t}</text>`;
+s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">what fits into RAM, every doubling is one equal step</text>`;
+const path=(x,a)=>x.map((v,i)=>(i?'L':'M')+X(v)+' '+Y(1-a[i])).join('');
+for(const m of D.models)s+=`<path d="${path(m.reach,m.perfect)}" fill="none" stroke="var(--hot)" stroke-width="1.3" opacity=".5"/><path d="${path(m.reach,m.lru)}" fill="none" stroke="var(--ink)" stroke-width="1.3" opacity=".4"/>`;
+s+=`<path d="${path(C.reach,C.perfect.mean)}" fill="none" stroke="var(--hot)" stroke-width="4"/><path d="${path(C.reach,C.lru.mean)}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+s+=`<text x="${X(.17)}" y="${Y(.81)}" style="fill:var(--hot)">crystal ball</text><text x="${X(.36)}" y="${Y(.5)}">usual cache (LRU)</text>`;
+for(const o of D.published)s+=`<circle cx="${X(o.reach)}" cy="${Y(o.found)}" r="6" fill="var(--band)" stroke="${o.rule=='perfect'?'var(--hot)':'var(--ink)'}" stroke-width="3"/>`;
+const r=S.r;if(r>=0&&r<1)s+=`<line x1="${X(r)}" x2="${X(r)}" y1="${T}" y2="${H-B}" stroke="var(--have)" stroke-width="3"/><text x="${X(r)+(r>.6?-8:8)}" y="${H-B-10}" text-anchor="${r>.6?'end':'start'}">your computer</text>`;
+e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.innerHTML=s};
+$('h2curve').textContent=D.text.curve_title;$('cnote').textContent=D.text.curve_note;$('measured').textContent=D.text.measured;$('ftext').textContent=D.text.forage;
+$('bars').innerHTML=D.forage.map(f=>`<div class="row"><b>${f.name}</b><div><div class="bar ${f.ball?'ball':''}" style="width:${Math.max(24,f.miss*100/D.forage[0].miss)}%">${(100*f.miss).toFixed(0)}% missing</div></div><small>${f.note}</small></div>`).join('');
+for(const i of ['model','ram','ssd','bits','sys'])$(i).addEventListener('input',calc);
+const ro=new ResizeObserver(()=>S.m&&chart());ro.observe($('chart'));calc();
+}
+</script>
+</body>
+</html>
